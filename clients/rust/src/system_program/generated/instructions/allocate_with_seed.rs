@@ -7,35 +7,35 @@
 
 use borsh::BorshDeserialize;
 use borsh::BorshSerialize;
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 
 /// Accounts.
 pub struct AllocateWithSeed {
     /// The account to allocate space for
-    pub account: solana_program::pubkey::Pubkey,
+    pub account: trezoa_program::pubkey::Pubkey,
     /// The base public key to use for the account's address derivation
-    pub base: solana_program::pubkey::Pubkey,
+    pub base: trezoa_program::pubkey::Pubkey,
 }
 
-impl AllocateWithSeed {
+itpl AllocateWithSeed {
     pub fn instruction(
         &self,
         args: AllocateWithSeedInstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: AllocateWithSeedInstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(2 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.account,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.base, true,
         ));
         accounts.extend_from_slice(remaining_accounts);
@@ -43,7 +43,7 @@ impl AllocateWithSeed {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
+        trezoa_program::instruction::Instruction {
             program_id: crate::SYSTEM_PROGRAM_ID,
             accounts,
             data,
@@ -56,7 +56,7 @@ struct AllocateWithSeedInstructionData {
     discriminator: u32,
 }
 
-impl AllocateWithSeedInstructionData {
+itpl AllocateWithSeedInstructionData {
     fn new() -> Self {
         Self { discriminator: 9 }
     }
@@ -79,28 +79,28 @@ pub struct AllocateWithSeedInstructionArgs {
 ///   1. `[signer]` base
 #[derive(Default)]
 pub struct AllocateWithSeedBuilder {
-    account: Option<solana_program::pubkey::Pubkey>,
-    base: Option<solana_program::pubkey::Pubkey>,
+    account: Option<trezoa_program::pubkey::Pubkey>,
+    base: Option<trezoa_program::pubkey::Pubkey>,
     base_pubkey: Option<Pubkey>,
     seed: Option<String>,
     space: Option<u64>,
     owner: Option<Pubkey>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl AllocateWithSeedBuilder {
+itpl AllocateWithSeedBuilder {
     pub fn new() -> Self {
         Self::default()
     }
     /// The account to allocate space for
     #[inline(always)]
-    pub fn account(&mut self, account: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn account(&mut self, account: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.account = Some(account);
         self
     }
     /// The base public key to use for the account's address derivation
     #[inline(always)]
-    pub fn base(&mut self, base: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn base(&mut self, base: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.base = Some(base);
         self
     }
@@ -128,7 +128,7 @@ impl AllocateWithSeedBuilder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -137,13 +137,13 @@ impl AllocateWithSeedBuilder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = AllocateWithSeed {
             account: self.account.expect("account is not set"),
             base: self.base.expect("base is not set"),
@@ -162,26 +162,26 @@ impl AllocateWithSeedBuilder {
 /// `allocate_with_seed` CPI accounts.
 pub struct AllocateWithSeedCpiAccounts<'a, 'b> {
     /// The account to allocate space for
-    pub account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub account: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The base public key to use for the account's address derivation
-    pub base: &'b solana_program::account_info::AccountInfo<'a>,
+    pub base: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `allocate_with_seed` CPI instruction.
 pub struct AllocateWithSeedCpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The account to allocate space for
-    pub account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub account: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The base public key to use for the account's address derivation
-    pub base: &'b solana_program::account_info::AccountInfo<'a>,
+    pub base: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: AllocateWithSeedInstructionArgs,
 }
 
-impl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
+itpl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: AllocateWithSeedCpiAccounts<'a, 'b>,
         args: AllocateWithSeedInstructionArgs,
     ) -> Self {
@@ -193,25 +193,25 @@ impl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -220,22 +220,22 @@ impl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(2 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.account.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.base.key,
             true,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -245,7 +245,7 @@ impl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
+        let instruction = trezoa_program::instruction::Instruction {
             program_id: crate::SYSTEM_PROGRAM_ID,
             accounts,
             data,
@@ -259,9 +259,9 @@ impl<'a, 'b> AllocateWithSeedCpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -276,8 +276,8 @@ pub struct AllocateWithSeedCpiBuilder<'a, 'b> {
     instruction: Box<AllocateWithSeedCpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(AllocateWithSeedCpiBuilderInstruction {
             __program: program,
             account: None,
@@ -294,14 +294,14 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.account = Some(account);
         self
     }
     /// The base public key to use for the account's address derivation
     #[inline(always)]
-    pub fn base(&mut self, base: &'b solana_program::account_info::AccountInfo<'a>) -> &mut Self {
+    pub fn base(&mut self, base: &'b trezoa_program::account_info::AccountInfo<'a>) -> &mut Self {
         self.instruction.base = Some(base);
         self
     }
@@ -329,7 +329,7 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -346,7 +346,7 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -357,7 +357,7 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -365,7 +365,7 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = AllocateWithSeedInstructionArgs {
             base_pubkey: self
                 .instruction
@@ -392,16 +392,16 @@ impl<'a, 'b> AllocateWithSeedCpiBuilder<'a, 'b> {
 }
 
 struct AllocateWithSeedCpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    account: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    base: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    account: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    base: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     base_pubkey: Option<Pubkey>,
     seed: Option<String>,
     space: Option<u64>,
     owner: Option<Pubkey>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

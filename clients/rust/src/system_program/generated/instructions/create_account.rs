@@ -7,35 +7,35 @@
 
 use borsh::BorshDeserialize;
 use borsh::BorshSerialize;
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 
 /// Accounts.
 pub struct CreateAccount {
     /// The payer for the new account
-    pub funding_account: solana_program::pubkey::Pubkey,
+    pub funding_account: trezoa_program::pubkey::Pubkey,
     /// The account to create
-    pub new_account: solana_program::pubkey::Pubkey,
+    pub new_account: trezoa_program::pubkey::Pubkey,
 }
 
-impl CreateAccount {
+itpl CreateAccount {
     pub fn instruction(
         &self,
         args: CreateAccountInstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: CreateAccountInstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(2 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.funding_account,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.new_account,
             true,
         ));
@@ -44,7 +44,7 @@ impl CreateAccount {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
+        trezoa_program::instruction::Instruction {
             program_id: crate::SYSTEM_PROGRAM_ID,
             accounts,
             data,
@@ -57,7 +57,7 @@ struct CreateAccountInstructionData {
     discriminator: u32,
 }
 
-impl CreateAccountInstructionData {
+itpl CreateAccountInstructionData {
     fn new() -> Self {
         Self { discriminator: 0 }
     }
@@ -79,15 +79,15 @@ pub struct CreateAccountInstructionArgs {
 ///   1. `[writable, signer]` new_account
 #[derive(Default)]
 pub struct CreateAccountBuilder {
-    funding_account: Option<solana_program::pubkey::Pubkey>,
-    new_account: Option<solana_program::pubkey::Pubkey>,
+    funding_account: Option<trezoa_program::pubkey::Pubkey>,
+    new_account: Option<trezoa_program::pubkey::Pubkey>,
     lamports: Option<u64>,
     space: Option<u64>,
     owner: Option<Pubkey>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl CreateAccountBuilder {
+itpl CreateAccountBuilder {
     pub fn new() -> Self {
         Self::default()
     }
@@ -95,14 +95,14 @@ impl CreateAccountBuilder {
     #[inline(always)]
     pub fn funding_account(
         &mut self,
-        funding_account: solana_program::pubkey::Pubkey,
+        funding_account: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.funding_account = Some(funding_account);
         self
     }
     /// The account to create
     #[inline(always)]
-    pub fn new_account(&mut self, new_account: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn new_account(&mut self, new_account: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.new_account = Some(new_account);
         self
     }
@@ -125,7 +125,7 @@ impl CreateAccountBuilder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -134,13 +134,13 @@ impl CreateAccountBuilder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = CreateAccount {
             funding_account: self.funding_account.expect("funding_account is not set"),
             new_account: self.new_account.expect("new_account is not set"),
@@ -158,26 +158,26 @@ impl CreateAccountBuilder {
 /// `create_account` CPI accounts.
 pub struct CreateAccountCpiAccounts<'a, 'b> {
     /// The payer for the new account
-    pub funding_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub funding_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The account to create
-    pub new_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub new_account: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `create_account` CPI instruction.
 pub struct CreateAccountCpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The payer for the new account
-    pub funding_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub funding_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The account to create
-    pub new_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub new_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: CreateAccountInstructionArgs,
 }
 
-impl<'a, 'b> CreateAccountCpi<'a, 'b> {
+itpl<'a, 'b> CreateAccountCpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: CreateAccountCpiAccounts<'a, 'b>,
         args: CreateAccountInstructionArgs,
     ) -> Self {
@@ -189,25 +189,25 @@ impl<'a, 'b> CreateAccountCpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -216,22 +216,22 @@ impl<'a, 'b> CreateAccountCpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(2 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.funding_account.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.new_account.key,
             true,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -241,7 +241,7 @@ impl<'a, 'b> CreateAccountCpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
+        let instruction = trezoa_program::instruction::Instruction {
             program_id: crate::SYSTEM_PROGRAM_ID,
             accounts,
             data,
@@ -255,9 +255,9 @@ impl<'a, 'b> CreateAccountCpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -272,8 +272,8 @@ pub struct CreateAccountCpiBuilder<'a, 'b> {
     instruction: Box<CreateAccountCpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CreateAccountCpiBuilderInstruction {
             __program: program,
             funding_account: None,
@@ -289,7 +289,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn funding_account(
         &mut self,
-        funding_account: &'b solana_program::account_info::AccountInfo<'a>,
+        funding_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.funding_account = Some(funding_account);
         self
@@ -298,7 +298,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn new_account(
         &mut self,
-        new_account: &'b solana_program::account_info::AccountInfo<'a>,
+        new_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.new_account = Some(new_account);
         self
@@ -322,7 +322,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -339,7 +339,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -350,7 +350,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -358,7 +358,7 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = CreateAccountInstructionArgs {
             lamports: self
                 .instruction
@@ -390,15 +390,15 @@ impl<'a, 'b> CreateAccountCpiBuilder<'a, 'b> {
 }
 
 struct CreateAccountCpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    funding_account: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    new_account: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    funding_account: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    new_account: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     lamports: Option<u64>,
     space: Option<u64>,
     owner: Option<Pubkey>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

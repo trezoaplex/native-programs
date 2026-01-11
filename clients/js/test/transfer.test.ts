@@ -1,4 +1,4 @@
-import { generateSigner, sol } from '@metaplex-foundation/umi';
+import { generateSigner, sol } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { transfer } from '../src/systemProgram';
 import { createUmi } from './_setup';

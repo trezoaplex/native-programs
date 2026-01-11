@@ -1,4 +1,4 @@
-# JavaScript client for Solana Native Programs
+# JavaScript client for Trezoa Native Programs
 
 A Umi-compatible JavaScript library for the project.
 
@@ -7,11 +7,11 @@ A Umi-compatible JavaScript library for the project.
 1. First, if you're not already using Umi, [follow these instructions to install the Umi framework](https://github.com/metaplex-foundation/umi/blob/main/docs/installation.md).
 2. Next, install this library using the package manager of your choice.
    ```sh
-   npm install @metaplex-foundation/native-programs
+   npm install @trezoaplex-foundation/native-programs
    ```
 2. Finally, register the library with your Umi instance like so.
    ```ts
-   import { nativePrograms } from '@metaplex-foundation/native-programs';
+   import { nativePrograms } from '@trezoaplex-foundation/native-programs';
    umi.use(nativePrograms());
    ```
 

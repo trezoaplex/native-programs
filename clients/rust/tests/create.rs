@@ -1,8 +1,8 @@
 #![cfg(feature = "test-sbf")]
 
-use solana_program_test::{tokio, ProgramTest};
-use solana_sdk::{
-    native_token::LAMPORTS_PER_SOL,
+use trezoa_program_test::{tokio, ProgramTest};
+use trezoa_sdk::{
+    native_token::LAMPORTS_PER_TRZ,
     signature::{Keypair, Signer},
     transaction::Transaction,
 };
@@ -21,7 +21,7 @@ async fn transfer() {
     let ix = TransferBuilder::new()
         .funding_account(context.payer.pubkey())
         .recipient_account(address.pubkey())
-        .lamports(LAMPORTS_PER_SOL)
+        .lamports(LAMPORTS_PER_TRZ)
         .instruction();
 
     // When we create a new account.
