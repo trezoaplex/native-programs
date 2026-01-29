@@ -1,4 +1,4 @@
-import { generateSigner, sol } from "@trezoaplex-foundation/umi";
+import { generateSigner, trz } from "@trezoaplex-foundation/umi";
 // eslint-disable-next-line import/no-extraneous-dependencies
 import test from "ava";
 import { existsSync, readFileSync, writeFileSync } from "fs";
@@ -14,7 +14,7 @@ test('create a new account', async (t) => {
     const tx = await transfer(umi, {
         fundingAccount: umi.identity,
         recipientAccount: address.publicKey,
-        lamports: sol(1),
+        lamports: trz(1),
     }).sendAndConfirm(umi);
 
     const compute = Number((await umi.rpc.getTransaction(tx.signature))?.meta.computeUnitsConsumed);
